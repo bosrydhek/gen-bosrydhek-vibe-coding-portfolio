@@ -5,6 +5,7 @@ import { Toaster } from "sonner";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import Services from "@/components/Services";
 import CurrentWork from "@/components/CurrentWork";
 import Portfolio from "@/components/Portfolio";
 import Support from "@/components/Support";
@@ -19,6 +20,7 @@ const Home = () => {
       <main>
         <Hero />
         <About />
+        <Services />
         <CurrentWork />
         <Portfolio />
         <Support />

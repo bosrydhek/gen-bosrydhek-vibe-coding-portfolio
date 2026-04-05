@@ -126,3 +126,38 @@ export const socialLinks = [
   { platform: "LinkedIn", url: "#", icon: "linkedin" },
   { platform: "Email", url: "mailto:hello@example.com", icon: "mail" },
 ];
+
+export const services = [
+  {
+    id: "svc-1",
+    title: "MVP Development",
+    description: "Go from idea to working product fast. I build AI-native MVPs using no-code and low-code tools so you can validate, test, and ship without burning through your runway.",
+    icon: "rocket",
+    tags: ["Lovable", "Replit", "Supabase", "Vercel"],
+    available: true,
+  },
+  {
+    id: "svc-2",
+    title: "Web Design & Build",
+    description: "Modern, responsive websites that look sharp and load fast. Landing pages, portfolios, marketing sites \u2014 designed and deployed in days, not months.",
+    icon: "paintbrush",
+    tags: ["Responsive", "Tailwind", "Netlify", "SEO"],
+    available: true,
+  },
+  {
+    id: "svc-3",
+    title: "AI Integration",
+    description: "Add generative AI features to your existing product. Chat interfaces, content generation, smart search, workflow automation \u2014 whatever your users need.",
+    icon: "sparkles",
+    tags: ["Claude", "GPT", "AI Agents", "Automation"],
+    available: true,
+  },
+  {
+    id: "svc-4",
+    title: "Prototyping & Proof of Concept",
+    description: "Not sure if your idea works? I\u2019ll build a working prototype to test the concept before you commit to a full build. Quick, lean, and honest.",
+    icon: "file-code",
+    tags: ["Rapid Prototyping", "User Testing", "Iteration"],
+    available: true,
+  },
+];
