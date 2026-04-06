@@ -1,5 +1,6 @@
-import React from 'react';
-import { portfolioItems } from '@/data/mock';
+import React, { useState, useEffect } from 'react';
+import { fetchPortfolio } from '@/utils/api';
+import { portfolioItems as mockItems } from '@/data/mock';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ArrowUpRight, Layers } from 'lucide-react';
@@ -7,6 +8,11 @@ import { useInView } from '@/utils/helpers';
 
 const Portfolio = () => {
   const [ref, isInView] = useInView();
+  const [items, setItems] = useState(mockItems);
+
+  useEffect(() => {
+    fetchPortfolio().then(setItems);
+  }, []);
 
   return (
     <section
@@ -26,7 +32,7 @@ const Portfolio = () => {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[var(--vr)]">
-          {portfolioItems.map((item) => (
+          {items.map((item) => (
             <Card
               key={item.id}
               className="bg-card border-border card-lift group cursor-pointer"

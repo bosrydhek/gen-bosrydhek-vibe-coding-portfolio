@@ -1,5 +1,6 @@
-import React from 'react';
-import { services } from '@/data/mock';
+import React, { useState, useEffect } from 'react';
+import { fetchServices } from '@/utils/api';
+import { services as mockServices } from '@/data/mock';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -20,6 +21,11 @@ const iconMap = {
 
 const Services = () => {
   const [ref, isInView] = useInView();
+  const [data, setData] = useState(mockServices);
+
+  useEffect(() => {
+    fetchServices().then(setData);
+  }, []);
 
   return (
     <section
@@ -40,7 +46,7 @@ const Services = () => {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-[var(--vr)]">
-          {services.map((service) => {
+          {data.map((service) => {
             const Icon = iconMap[service.icon] || Rocket;
             return (
               <Card

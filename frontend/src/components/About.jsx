@@ -1,5 +1,6 @@
-import React from 'react';
-import { profile, tools } from '@/data/mock';
+import React, { useState, useEffect } from 'react';
+import { fetchProfile, fetchTools } from '@/utils/api';
+import { profile as mockProfile, tools as mockTools } from '@/data/mock';
 import { Badge } from '@/components/ui/badge';
 import { Briefcase } from 'lucide-react';
 import { useInView } from '@/utils/helpers';
@@ -15,6 +16,13 @@ const categoryColors = {
 
 const About = () => {
   const [ref, isInView] = useInView();
+  const [profileData, setProfileData] = useState(mockProfile);
+  const [toolsData, setToolsData] = useState(mockTools);
+
+  useEffect(() => {
+    fetchProfile().then(setProfileData);
+    fetchTools().then(setToolsData);
+  }, []);
 
   return (
     <section
@@ -32,7 +40,7 @@ const About = () => {
             <h2 className="font-heading text-3xl font-semibold text-foreground mb-[var(--vr)]">
               Building with AI, shipping for the web
             </h2>
-            {profile.about.split('\n\n').map((paragraph, i) => (
+            {profileData.about.split('\n\n').map((paragraph, i) => (
               <p
                 key={i}
                 className="text-muted-foreground leading-relaxed mb-[var(--vr)] font-body font-light"
@@ -54,7 +62,7 @@ const About = () => {
               Toolset
             </h3>
             <div className="flex flex-wrap gap-2">
-              {tools.map((tool) => (
+              {toolsData.map((tool) => (
                 <Badge
                   key={tool.name}
                   variant="outline"

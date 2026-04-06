@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { socialLinks } from '@/data/mock';
+import React, { useState, useEffect } from 'react';
+import { fetchSocial, submitContact } from '@/utils/api';
+import { socialLinks as mockSocial } from '@/data/mock';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
@@ -18,24 +19,27 @@ const Contact = () => {
   const [ref, isInView] = useInView();
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [sending, setSending] = useState(false);
+  const [socials, setSocials] = useState(mockSocial);
 
-  const handleSubmit = (e) => {
+  useEffect(() => {
+    fetchSocial().then(setSocials);
+  }, []);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.name || !form.email || !form.message) {
       toast.error('Please fill in all fields.');
       return;
     }
     setSending(true);
-    // Mock: save to localStorage
-    const messages = JSON.parse(localStorage.getItem('portfolio_messages') || '[]');
-    messages.push({ ...form, timestamp: new Date().toISOString() });
-    localStorage.setItem('portfolio_messages', JSON.stringify(messages));
-
-    setTimeout(() => {
-      setSending(false);
+    const result = await submitContact(form);
+    setSending(false);
+    if (result.success) {
       setForm({ name: '', email: '', message: '' });
-      toast.success('Message sent! (Demo \u2014 saved locally)');
-    }, 1000);
+      toast.success(result.fallback
+        ? 'Message saved locally (database not connected).'
+        : 'Message sent successfully!');
+    }
   };
 
   return (
@@ -95,7 +99,7 @@ const Contact = () => {
               Elsewhere
             </h3>
             <div className="space-y-3">
-              {socialLinks.map((link) => {
+              {socials.map((link) => {
                 const Icon = iconMap[link.icon] || ArrowUpRight;
                 return (
                   <a

@@ -1,5 +1,6 @@
-import React from 'react';
-import { currentWork } from '@/data/mock';
+import React, { useState, useEffect } from 'react';
+import { fetchCurrentWork } from '@/utils/api';
+import { currentWork as mockWork } from '@/data/mock';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Radio, ArrowUpRight } from 'lucide-react';
@@ -7,6 +8,11 @@ import { useInView } from '@/utils/helpers';
 
 const CurrentWork = () => {
   const [ref, isInView] = useInView();
+  const [work, setWork] = useState(mockWork);
+
+  useEffect(() => {
+    fetchCurrentWork().then(setWork);
+  }, []);
 
   return (
     <section
@@ -28,31 +34,31 @@ const CurrentWork = () => {
                 </div>
                 <div>
                   <h3 className="font-heading text-xl font-semibold text-foreground">
-                    {currentWork.project}
+                    {work.project}
                   </h3>
                   <p className="text-sm text-muted-foreground font-mono">
-                    {currentWork.type}
+                    {work.type}
                   </p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-primary pulse-dot" />
                 <span className="text-xs font-mono text-primary">
-                  {currentWork.status}
+                  {work.status}
                 </span>
               </div>
             </div>
 
             <p className="text-muted-foreground leading-relaxed mb-4 font-body font-light">
-              {currentWork.description}
+              {work.description}
             </p>
 
             <p className="text-sm text-muted-foreground/70 font-mono mb-6 italic">
-              {currentWork.stage}
+              {work.stage}
             </p>
 
             <div className="flex flex-wrap gap-2">
-              {currentWork.tags.map((tag) => (
+              {work.tags.map((tag) => (
                 <Badge
                   key={tag}
                   variant="outline"

@@ -1,5 +1,6 @@
-import React from 'react';
-import { importantLinks, recentPosts } from '@/data/mock';
+import React, { useState, useEffect } from 'react';
+import { fetchLinks, fetchPosts } from '@/utils/api';
+import { importantLinks as mockLinks, recentPosts as mockPosts } from '@/data/mock';
 import { Card, CardContent } from '@/components/ui/card';
 import {
   Wrench,
@@ -21,6 +22,13 @@ const iconMap = {
 const LinksAndPosts = () => {
   const [linksRef, linksInView] = useInView();
   const [postsRef, postsInView] = useInView();
+  const [links, setLinks] = useState(mockLinks);
+  const [posts, setPosts] = useState(mockPosts);
+
+  useEffect(() => {
+    fetchLinks().then(setLinks);
+    fetchPosts().then(setPosts);
+  }, []);
 
   return (
     <>
@@ -39,7 +47,7 @@ const LinksAndPosts = () => {
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-[var(--vr-half)]">
-            {importantLinks.map((link) => {
+            {links.map((link) => {
               const Icon = iconMap[link.icon] || ArrowUpRight;
               return (
                 <a
@@ -81,7 +89,7 @@ const LinksAndPosts = () => {
           </h2>
 
           <div className="space-y-[var(--vr-half)]">
-            {recentPosts.map((post) => (
+            {posts.map((post) => (
               <a
                 key={post.id}
                 href={post.link}

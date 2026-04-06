@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { supportTiers } from '@/data/mock';
+import React, { useState, useEffect } from 'react';
+import { fetchSupportTiers } from '@/utils/api';
+import { supportTiers as mockTiers } from '@/data/mock';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -23,10 +24,15 @@ const tierIcons = {
 
 const Support = () => {
   const [ref, isInView] = useInView();
+  const [tiers, setTiers] = useState(mockTiers);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [payAmount, setPayAmount] = useState(0);
   const [customAmount, setCustomAmount] = useState('');
   const [paymentState, setPaymentState] = useState('idle');
+
+  useEffect(() => {
+    fetchSupportTiers().then(setTiers);
+  }, []);
 
   const openPayment = (amount) => {
     setPayAmount(amount);
@@ -68,8 +74,8 @@ const Support = () => {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-[var(--vr)]">
-          {supportTiers.map((tier) => {
-            const Icon = tierIcons[tier.id] || Heart;
+          {tiers.map((tier) => {
+            const Icon = tierIcons[tier.id] || tierIcons[`tier-${tier.id}`] || Heart;
             return (
               <Card
                 key={tier.id}
